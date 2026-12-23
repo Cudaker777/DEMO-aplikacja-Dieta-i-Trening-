@@ -1,5 +1,7 @@
 # Plan treningu i diety (demo)
 
+Wrzucam tu okrojoną, demonstracyjną wersje aplikacji dobierającej dietę oraz trening o wskazane wartości.
+
 Aplikacja układa tygodniowy trening, jadłospis i listę zakupów pod dane i cel użytkownika, a potem prowadzi do celu.
 
 ![Podgląd aplikacji](podglad.jpg)
