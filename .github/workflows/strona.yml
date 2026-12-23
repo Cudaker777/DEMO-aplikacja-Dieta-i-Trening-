@@ -1,0 +1,29 @@
+name: Strona
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: strona
+jobs:
+  strona:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.wdroz.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: adres
+        uses: actions/configure-pages@v5
+      - name: Złóż stronę i wpisz jej adres do podglądu linku
+        env:
+          ADRES: ${{ steps.adres.outputs.base_url }}
+        run: |
+          mkdir _site
+          cp podglad.jpg ikona-180.png _site/
+          sed "s#__ADRES__#${ADRES%/}#g" index.html > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+      - id: wdroz
+        uses: actions/deploy-pages@v4
